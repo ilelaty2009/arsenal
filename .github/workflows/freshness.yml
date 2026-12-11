@@ -1,0 +1,33 @@
+name: freshness
+
+on:
+  schedule:
+    - cron: "0 14 1 * *"   # 1st of each month, 14:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run freshness check
+        id: run
+        run: |
+          set +e
+          python tools/check_freshness.py --max-age 90 > report.md
+          echo "status=$?" >> "$GITHUB_OUTPUT"
+          cat report.md
+      - name: Open issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Catalog freshness $(date -u +%Y-%m)"
+          if [ "${{ steps.run.outputs.status }}" = "0" ]; then title="$title (all clear)"; fi
+          gh issue create --title "$title" --body-file report.md

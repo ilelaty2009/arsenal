@@ -1,0 +1,34 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "arsenal",
+  "description": "Check your arsenal before you fight: inventory the tools Claude already has, find the best skill, plugin or connector for a big task, vet and rank 3 options, then do the task.",
+  "owner": {
+    "name": "ilelaty2009"
+  },
+  "metadata": {
+    "version": "1.4.0"
+  },
+  "plugins": [
+    {
+      "name": "arsenal",
+      "description": "Before a substantial task, checks owned tools first, searches official catalogs only for real gaps, ranks 3 vetted options with provenance and access stated, never installs without approval, then does the task.",
+      "version": "1.4.0",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/arsenal"
+      ],
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/ilelaty2009/arsenal",
+      "category": "productivity",
+      "keywords": [
+        "tool-choice",
+        "skills",
+        "plugins",
+        "mcp",
+        "connectors",
+        "vetting"
+      ]
+    }
+  ]
+}

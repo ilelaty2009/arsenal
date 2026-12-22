@@ -9,7 +9,7 @@ Una Agent Skill que hace que Claude revise las herramientas que ya tiene antes d
 [English](README.md) · [Español](README.es.md)
 
 ![licencia](https://img.shields.io/badge/license-Apache--2.0-blue)
-![versión](https://img.shields.io/badge/version-1.3.1-blue)
+![versión](https://img.shields.io/badge/version-1.5.0-blue)
 ![solo instrucciones](https://img.shields.io/badge/code-instruction--only%20(no%20scripts)-success)
 ![catálogo verificado](https://img.shields.io/badge/catalog%20verified-2026--12-informational)
 
@@ -78,8 +78,8 @@ En los tres prompts que no deben activarla (una derivada, una traducción de una
 |---|---|
 | **Claude Code** (plugin) | `/plugin marketplace add ilelaty2009/arsenal` y luego `/plugin install arsenal@arsenal` |
 | **Cualquier agente** (CLI de skills) | `npx skills add ilelaty2009/arsenal --skill arsenal` |
-| **Claude.ai / Desktop / Cowork** (skill) | `cd skills && zip -r arsenal.zip arsenal` → **Customize → Skills → Add → Upload skill** |
-| **Claude.ai** (plugin) | **Customize → Plugins → Add → Add marketplace** → `ilelaty2009/arsenal` |
+| **Claude.ai / Desktop / Cowork** (skill) | `cd skills && zip -r arsenal.zip arsenal` → **Plugins → Add → Upload plugin** |
+| **Claude.ai** (plugin) | **Plugins → Add → Add marketplace** → `ilelaty2009/arsenal` |
 | **API / Agent SDK** | `ant apply skills/arsenal` y luego pasa `{"type": "custom", "skill_id": "<id devuelto>", "version": "latest"}` en `container.skills` (arsenal ocupa 1 de los 20 espacios de skills por solicitud) |
 
 En Claude.ai las skills necesitan **Settings → Capabilities → Code execution and file creation** activado. Después trabaja normal, o di **"check your arsenal"** para llamarla a propósito. Si dices **"no tool suggestions"**, pasa a modo solo inventario por el resto del chat.

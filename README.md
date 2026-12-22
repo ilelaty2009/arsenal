@@ -9,7 +9,7 @@ An Agent Skill that makes Claude check the tools it already has before a big tas
 [English](README.md) · [Español](README.es.md)
 
 ![license](https://img.shields.io/badge/license-Apache--2.0-blue)
-![version](https://img.shields.io/badge/version-1.3.1-blue)
+![version](https://img.shields.io/badge/version-1.5.0-blue)
 ![instruction-only](https://img.shields.io/badge/code-instruction--only%20(no%20scripts)-success)
 ![catalog verified](https://img.shields.io/badge/catalog%20verified-2026--12-informational)
 
@@ -78,8 +78,8 @@ On the three prompts that should not trigger (a derivative, a one-line translati
 |---|---|
 | **Claude Code** (plugin) | `/plugin marketplace add ilelaty2009/arsenal` then `/plugin install arsenal@arsenal` |
 | **Any agent** (skills CLI) | `npx skills add ilelaty2009/arsenal --skill arsenal` |
-| **Claude.ai / Desktop / Cowork** (skill) | `cd skills && zip -r arsenal.zip arsenal` → **Customize → Skills → Add → Upload skill** |
-| **Claude.ai** (plugin) | **Customize → Plugins → Add → Add marketplace** → `ilelaty2009/arsenal` |
+| **Claude.ai / Desktop / Cowork** (skill) | `cd skills && zip -r arsenal.zip arsenal` → **Plugins → Add → Upload plugin** |
+| **Claude.ai** (plugin) | **Plugins → Add → Add marketplace** → `ilelaty2009/arsenal` |
 | **API / Agent SDK** | `ant apply skills/arsenal`, then pass `{"type": "custom", "skill_id": "<returned id>", "version": "latest"}` in `container.skills` (arsenal takes 1 of the 20 skill slots per request) |
 
 Claude.ai skills need **Settings → Capabilities → Code execution and file creation** turned on. Then just work normally, or say **"check your arsenal"** to call it on purpose. Say **"no tool suggestions"** and it switches to inventory-only for the rest of the chat.

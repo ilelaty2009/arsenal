@@ -8,6 +8,25 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 Task-map changes list every tool added, removed or re-tiered, so you can audit why a recommendation changed.
 
+## [1.5.0] - 2026-12-22
+
+Tuned for Claude Opus 5.6 and Sonnet 5.6. Two rounds of fixes, each scored by five judge agents that read the text and walked through scenarios; no live runs, and the published benchmark below still refers to v1.3.
+
+### Changed
+- Options: back to at most 3 picks, and one unprompted. Search stops at the first T0-T2 option that fits, except when the user asks for "the best" or a comparison (then at least 2 are checked).
+- Recurring jobs: existing scheduled tasks are checked first, so a duplicate isn't created. A direct request that says how often counts as the yes; a wish, a missing value, or a run that would message anyone, post, pay or change something still asks first.
+- Finish first: a pending approval blocks only the step that needs it.
+- Owned tools: build in the native format and name the connected alternative in one line, unless the content already lives in that app.
+- Unattended scheduled runs count as headless: no tool shopping, no closing question or card.
+- Search budget for hard gaps has a single limit per case. Product names are allowed in searches; people, companies, clients and file contents are not.
+- Install paths: the Plugins page (claude.ai/plugins) replaced Customize.
+
+### Added
+- Native artifact types (Docs, Sheets, Slides, Design, Data, Whiteboard, 3D Builds) and a task-map row for 3D models.
+
+### Removed
+- The Traps table (every row repeated a rule stated elsewhere).
+
 ## [1.3.1] - 2026-12-10
 
 Wording fixes and packaging from the iteration-3 judge reports ([`evals/results.md`](evals/results.md)). Made after iteration 3 was judged; not re-judged. No change to what arsenal decides beyond the clarifications listed.

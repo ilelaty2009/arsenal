@@ -6,7 +6,7 @@ Seeds, verified 2026-12. **Verify live before recommending.** A live catalog res
 
 1. How to use this file
 2. Legend
-3. The map (34 rows)
+3. The map (35 rows)
 4. Sources (vendor domains)
 
 ---
@@ -31,7 +31,7 @@ Surfaces: Web = claude.ai web/desktop · Mob = mobile · Cw = Cowork · CC = Cla
 |---|---|---|---|---|---|---|
 | 1 | Research report (web) | Research mode; web search/fetch | Firecrawl (T2, plugin `firecrawl@cpo` / connector); Exa (T2, `exa@cpo`) | Native: all · plugins: CC · connectors: all | Native Research is enough for most reports; cite sources, label estimates | 2026-12-09 |
 | 2 | Academic writing with citations | Research mode; Projects for the rubric and readings | Consensus, PubMed, Scite, Scholar Gateway connectors (T2, connector); `doc-coauthoring` skill (T1) | All | Never invent citations or DOIs; no official Zotero connector (community ones are T4) | 2026-12-09 |
-| 3 | Slide deck | Slide-deck artifact or `pptx` skill (T1, built in on paid plans) | Canva (T2, connector or `canva@cpo`) for brand templates; Google Slides via Google Workspace connector | pptx: Web/CC/API · Canva: all | Do not make the user pick a format first; default native, offer Canva after; name the export format when it leaves Claude (investor deck → PDF or PPTX) | 2026-12-09 |
+| 3 | Slide deck | Slide-deck artifact or `pptx` skill (T1, built in on paid plans) | Canva (T2, connector or `canva@cpo`) for brand templates; Google Slides via Google Workspace connector | pptx: Web/CC/API · Canva: all | Do not make the user pick a format first; default native; if Canva is connected, name it in one line as you start, and work there when their brand or templates live in it; name the export format when it leaves Claude (investor deck → PDF or PPTX) | 2026-12-09 |
 | 4 | Word / shareable document | Docs artifact or Claude Docs connector | `docx` skill (T1) for tracked changes, strict Word formatting | All | A file nobody asked for in a specific format is a doc, not Word | 2026-12-09 |
 | 5 | Spreadsheet / financial model | Code execution + `xlsx` skill (T1) | `finance` plugin (T1, knowledge-work); Google Sheets / Microsoft 365 connectors (T2) | xlsx: Web/CC/API | Write formulas, not pasted values; date any figure from training data | 2026-12-09 |
 | 6 | PDF processing | `pdf` skill (T1): extract, merge, split, fill forms, OCR | — | Web/CC/API | Scanned PDFs need OCR; say when text could not be read | 2026-12-09 |
@@ -55,7 +55,7 @@ Surfaces: Web = claude.ai web/desktop · Mob = mobile · Cw = Cowork · CC = Cla
 | 24 | Social media content & scheduling | Captions, hooks, calendar as artifact; scheduled task for idea lists | Buffer (T2, connector `com.buffer/mcp`, `https://mcp.buffer.com/mcp`); Postiz (T2, `postiz@cpo`); `marketing` plugin (T1) | All · Postiz: CC | Posting is public: confirm every post; never auto-post; state the time zone of any scheduled post | 2026-12-09 |
 | 25 | E-commerce / payments | — | Shopify connector + AI Toolkit (T2); Stripe (T2, `stripe@cpo`, `stripe/ai`); Mercado Pago (T2, LatAm); PayPal (T2) | All / CC | Money-moving actions need per-action confirmation; prefer test mode | 2026-12-09 |
 | 26 | Logged-in websites / browser tasks | Connector if one exists → Claude in Chrome or built-in browser → computer use | Playwright MCP (T2) for headless repeatable scripts | Chrome: Web/desktop · Playwright: CC | High prompt-injection exposure: keep the user in the loop for purchases and posts | 2026-12-09 |
-| 27 | Recurring / scheduled work | Scheduled tasks (claude.ai, Cowork, desktop); `/schedule` cloud tasks in CC | Zapier (T2, `zapier@cpo`) only for triggers outside Claude (form submitted, payment received) | Web/Cw/CC/desktop | Run once now, then one yes/no to create; turn a vague time into a concrete one and state it with its time zone; each run is a fresh session, so the prompt must stand alone and spell out every filter, with no placeholder; show the final prompt after the user answers | 2026-12-09 |
+| 27 | Recurring / scheduled work | Scheduled tasks (claude.ai, Cowork, desktop); `/schedule` cloud tasks in CC | Zapier (T2, `zapier@cpo`) only for triggers outside Claude (form submitted, payment received) | Web/Cw/CC/desktop | Check existing scheduled tasks first; run once now; create it on a direct request, else one yes/no (details in SKILL.md section 6); turn a vague time into a concrete one and state it with its time zone; each run is a fresh session, so the prompt must stand alone and spell out every filter, with no placeholder; show the final prompt | 2026-12-09 |
 | 28 | Memory / personal knowledge | Native memory and chat search; Projects; CLAUDE.md in CC | `claude-md-management` (T1); `remember` (T3, `Digital-Process-Tools/claude-remember`) | All / CC | Third-party memory stores data elsewhere; check retention | 2026-12-09 |
 | 29 | Diagrams | Mermaid or SVG in artifacts | Mermaid Chart connector (T2); Miro (T2, `miroapp/miro-ai`); Excalidraw app (demo-grade) | All | Native is enough for one-off diagrams | 2026-12-09 |
 | 30 | Math / computation | Code execution; inline reasoning for simple math (no arsenal) | Wolfram connector (T2); `math-olympiad`, `math-proof` (T1, CC) | All / CC | A single derivative never triggers arsenal | 2026-12-09 |
@@ -63,6 +63,7 @@ Surfaces: Web = claude.ai web/desktop · Mob = mobile · Cw = Cowork · CC = Cla
 | 32 | Learning / tutoring | Native learning or explanatory styles; Projects | `learning-output-style`, `explanatory-output-style` (T1, CC); Coursera skills (T2, `coursera/skills`) | Web / CC | Make the learner do the reasoning when they asked to learn | 2026-12-09 |
 | 33 | Building a new skill or MCP server | `skill-creator` (T1); `mcp-builder` (T1) | `plugin-dev`, `mcp-server-dev` (T1, `@cpo`); MCP Apps SDK skills (T2, `modelcontextprotocol/ext-apps`) | CC / Web (skills) | Building a small trusted tool beats installing an unvetted one | 2026-12-09 |
 | 34 | Automation across many apps | Scheduled tasks + connected connectors | Zapier (T2); n8n (T2 for n8n's own `n8n-io/n8n`, self-hosted; community n8n MCP wrappers are T4) | All / CC | Do not pitch Zapier or n8n for jobs native scheduled tasks can do | 2026-12-09 |
+| 35 | 3D model / printable object | 3D Builds artifact type, if listed (exports STEP, STL, 3MF) | — | Web/Cw | Simulated strength is not a physical test: say so before anyone relies on it | 2026-12-22 |
 
 ## 4. Sources (vendor domains)
 
@@ -102,3 +103,4 @@ Rows cite the vendor's own domain or the vendor's GitHub organization. Anthropic
 32. https://github.com/coursera/skills
 33. https://github.com/modelcontextprotocol/ext-apps
 34. https://github.com/n8n-io/n8n
+35. https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6

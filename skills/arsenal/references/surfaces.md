@@ -1,6 +1,6 @@
 # Surfaces: fingerprints, native features, install handoff
 
-Verified 2026-12 (docs read 2026-12-09). Features and plan limits change often: trust the tools you can see over this file, and write "if your plan has it" for anything you cannot see.
+Verified 2026-12 (docs read 2026-12-09; Plugins page and artifact types rechecked 2026-12-22). Features and plan limits change often: trust the tools you can see over this file, and write "if your plan has it" for anything you cannot see.
 
 ## Contents
 
@@ -19,17 +19,17 @@ Verified 2026-12 (docs read 2026-12-09). Features and plan limits change often: 
 
 ## 1. Fingerprint the surface
 
-Decide from the tools actually present in this session. Never from a guess about the user.
+Decide from the tools actually present in this session. Never from a guess about the user. `Bash` alone does not prove Claude Code: some claude.ai chats have it too, running in a cloud workspace, not on the user's computer. If the session says which app it is, trust that. If still unclear, treat it as claude.ai: cards and plain words, no terminal installs.
 
 | You can see | Surface | Notes |
 |---|---|---|
-| `Skill` + `Bash` + `ToolSearch` (+ `Read`/`Edit`/`Write`) | Claude Code | Full network unless the user's settings or a proxy block it |
+| `Skill` + `Bash` + `ToolSearch` (+ `Read`/`Edit`/`Write`), no connector-card tools | Claude Code | Full network unless the user's settings or a proxy block it |
 | The above + `SendUserFile`, `PushNotification`, `ListSkills`/`ListPlugins` | Claude Code cloud session or desktop Code tab | Account catalog tools exist only in cloud and desktop |
-| `SearchMcpRegistry` / `SuggestConnectors` / `ListConnectors`, `SearchSkills` / `SuggestSkills`, `SearchPlugins` / `SuggestPluginInstall`, no `Bash` | claude.ai chat, Cowork, or a cloud session | Connector tools were seen live, not in public docs: use them only if present |
+| `SearchMcpRegistry` / `SuggestConnectors` / `ListConnectors`, `SearchSkills` / `SuggestSkills`, `SearchPlugins` / `SuggestPluginInstall`, with or without `Bash` | claude.ai chat, Cowork, or a cloud session | Connector tools were seen live, not in public docs: use them only if present |
 | Computer-use tools, built-in browser tools, folder tools | Cowork / desktop app | Precision order applies (section 2) |
 | `code_execution` with no web tool, skills listed from `container.skills` | Claude API container | No network, no runtime package installs |
 | `mcp_toolset` tools (server-prefixed names) | API with the MCP connector | Remote HTTP/SSE servers only, no stdio |
-| A fixed tool list, no catalog tools, no human turns | Agent SDK / batch / pipeline | Headless: inventory-only mode |
+| No human turns: a fixed tool list, or a scheduled run in the app | Agent SDK / batch / pipeline / unattended scheduled run | Headless: inventory-only mode |
 
 Mobile: same tools as claude.ai web, but the user cannot run a terminal, install a Chrome extension or use desktop-only extensions. If the user mentions their phone, or the client says mobile, apply the surface filter (section 9).
 
@@ -63,21 +63,23 @@ Source: https://support.claude.com/en/articles/14128542-let-claude-use-your-comp
 |---|---|---|
 | Research (+ > Research) | Multi-source cited research; also searches connected apps. Mobile: web only. No local MCP | https://support.claude.com/en/articles/11088861-use-research-on-claude |
 | Code execution and file creation | Files (pptx, xlsx, docx, pdf), data analysis, charts, light media work. Required for skills | https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude |
-| Artifacts | Docs, slides, data views, small apps that store data, call Claude, or connect to apps; installable as desktop apps | https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them ; https://support.claude.com/en/articles/18516354-install-an-artifact-as-an-app |
+| Artifact types | Ready-made editors, if listed: Docs, Sheets, Slides, Design (screens, posters), Data (dashboards), Whiteboard, 3D Builds (printable objects; STEP/STL/3MF). Check the list before building the same thing by hand | https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them |
+| Artifacts (hand-built) | Pages, data views, small apps that store data, call Claude, or connect to apps; installable as desktop apps | https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them ; https://support.claude.com/en/articles/18516354-install-an-artifact-as-an-app |
 | Memory and chat search | Preferences, past context (shared with Cowork) | https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context |
 | Projects | Always-loaded background knowledge (a class, a business) | https://claude.com/docs/skills/overview#compare-skills-with-other-features |
 | Scheduled tasks | Recurring jobs; each run is a fresh session, so the prompt must stand alone | https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork ; https://claude.ai/scheduled-task |
 | Claude in Chrome | Logged-in websites in the user's own Chrome (paid plans, desktop browsers) | https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome |
-| Connectors directory | Gmail, Calendar, Drive, Canva, Notion and many more | https://claude.ai/customize/connectors ; https://claude.com/marketplace |
+| Connectors directory | Gmail, Calendar, Drive, Canva, Notion and many more | https://claude.ai/plugins ; https://claude.com/marketplace |
 
 **Install handoff** (never do it yourself)
 - Suggest* card when the tool exists: the user clicks, so no extra permission step is needed from you.
-- Connector without a card: **Customize > Connectors**, search the name, **Connect**. Custom remote server: Connectors directory > **Add > Add custom connector** > URL. Free plan: one custom connector. Team/Enterprise: an Owner adds it at https://claude.ai/admin-settings/connectors. Source: https://claude.com/docs/connectors/custom/add-unlisted
-- Skill: **Customize > Skills > Add > Upload skill** (ZIP with the skill folder at top level, a `.skill` file, or one `.md` with `name` and `description`). Needs "Code execution and file creation" on. https://claude.ai/customize/skills
-- Plugin: https://claude.ai/customize/plugins → pick from the directory, **Add > Add marketplace** (`owner/repo` or URL), or **Add > Upload plugin**. Account plugins sync to Cowork and to Claude Code when signed in. Source: https://claude.com/docs/plugins/overview
+- The **Plugins** page (https://claude.ai/plugins) replaced Customize and holds skills, connectors and plugins; old links forward. Some organizations still see Customize. The Android app has no Plugins page.
+- Connector without a card: **Plugins**, search the name, **Connect**. Custom remote server: **Plugins > Add > Add custom connector** > URL. Free plan: one custom connector. Team/Enterprise: an Owner adds it at https://claude.ai/admin-settings/connectors. Source: https://claude.com/docs/connectors/custom/add-unlisted
+- Skill: **Plugins > Add > Upload plugin**, which also takes skills (ZIP with the skill folder at top level, a `.skill` file, or one `.md` with `name` and `description`). Needs "Code execution and file creation" on. https://claude.ai/plugins
+- Plugin: https://claude.ai/plugins → pick from the directory, **Add > Add marketplace** (`owner/repo` or URL), or **Add > Upload plugin**. Account plugins sync to Cowork and to Claude Code when signed in. Source: https://claude.com/docs/plugins/overview
 - Per-tool permissions after connecting: Always allow / Needs approval / Blocked. Suggest "Needs approval" for anything that sends, posts or pays.
 
-**Remove**: https://claude.ai/customize/connectors/yours, https://claude.ai/customize/skills/yours, https://claude.ai/customize/plugins.
+**Remove**: https://claude.ai/plugins > **Your plugins** > the item's three-dot menu (Disable, Disconnect, Remove or Delete).
 
 ## 4. Cowork and the desktop app
 
@@ -133,7 +135,7 @@ Never add `--yes`/`-y` auto-confirm flags to a plugin, skill or marketplace inst
 ## 8. Agent SDK and other headless runs
 
 - Same as section 7: inventory-only, no installs, no uploads, no new MCP servers, nothing public, sending or money-moving unless the developer's prompt authorizes that exact action.
-- Never end a headless run on a question. Make a sensible default choice, state assumptions in the deliverable, and put any approval-needing suggestion in the developer note.
+- Never end a headless run on a question. Make a sensible default choice, state assumptions in the deliverable, and put any approval-needing suggestion in the developer note (API/SDK) or, in an unattended app run, leave it out.
 - Facts from training data carry an "as of <date>, not verified live" label.
 
 ## 9. Surface filter for picks
@@ -142,7 +144,7 @@ Drop a candidate the user cannot adopt where they are:
 
 | User is on | Drop | Prefer |
 |---|---|---|
-| claude.ai mobile | Terminal commands, `npx`, Chrome extension, computer use, `.mcpb`, ZIP uploads | Suggest* cards, directory connectors, native features; label desktop-only ideas "on your computer" |
+| claude.ai mobile | Terminal commands, `npx`, Chrome extension, computer use, `.mcpb`, ZIP uploads | Suggest* cards, directory connectors, native features; if only a desktop option fits, one line saying it works "on your computer" |
 | claude.ai web/desktop | Claude Code-only plugins (hooks, LSP), local stdio servers | Cards, connectors, uploadable skills, account plugins |
 | Claude Code cloud | Local-settings-only plugins, servers on localhost | Account plugins, project `.mcp.json`, remote servers |
 | API | stdio servers, anything that needs a click | `container.skills`, remote `mcp_servers`, server tools |

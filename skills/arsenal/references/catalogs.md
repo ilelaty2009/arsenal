@@ -45,10 +45,10 @@ Stars, installs, "verified" flags from third-party sites and "trending" never ch
 4. Vendor docs: confirm the canonical package, server URL or plugin name (typosquat defense).
 5. Long tail (section 3.3): only on an explicit ask or a large recurring gap. Always T4.
 
-Budgets: SKILL.md's "Path and budget" table is the source of truth. In short: FAST 0 calls (plus at most **1** native Search* call after the work, to back one soft-gap card; never web search for a soft gap); DEEP ≤2 official calls on implicit triggers, ≤5 total on explicit asks or hard gaps; HEADLESS 0 for tool shopping. Vetting ≤1 fetch per finalist, ≤3 total, spent on the vendor's docs page or the catalog entry page (ask for markdown, not a summary). A call is one fetch or search, however many keywords you filter its result by. List*, ToolSearch and the Suggest* card calls that render a search result don't count; every other call counts, including empty or failed ones.
+Budgets: SKILL.md's "Path and budget" table is the source of truth. Never web search for a soft gap. When a vet fetch is needed, ask for markdown, not a summary.
 
 Rules for every call:
-- Queries hold capability words and vendor nouns only ("postgres", "slides", "social scheduling"), never the user's name, company, clients, emails or file contents.
+- Queries hold capability words and vendor nouns only ("postgres", "slides", "social scheduling"), never the user's name, own company, clients, emails or file contents.
 - Pull **at most 5 candidates per call** into your notes. Never paste raw JSON or long result lists into the conversation.
 - Use 2-4 keyword variants per uncovered capability; stop as soon as a capability has a T0-T2 option that fits.
 
@@ -120,8 +120,7 @@ Without Bash but with WebFetch: fetch the same URLs and ask only for entries mat
 
 ## 5. Human-browsable catalogs (for links you give the user)
 
-- Connectors directory: https://claude.ai/customize/connectors (also https://claude.ai/directory)
-- Skills: https://claude.ai/customize/skills · Plugins: https://claude.ai/customize/plugins
+- Skills, connectors and plugins: https://claude.ai/plugins (replaced Customize; old links forward)
 - Web catalog with plugin install commands and connector URLs: https://claude.com/marketplace (it is a website, not a `/plugin` marketplace)
 - Connector labels explained: https://claude.com/docs/connectors/verification
 - Publish to the directory: https://claude.com/docs/directory/publish

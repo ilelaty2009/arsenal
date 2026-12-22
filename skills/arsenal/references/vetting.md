@@ -1,6 +1,6 @@
 # Vetting: tiers, the 4-question check, red flags, removal
 
-Verified 2026-12 (sources read 2026-12-09). Run this before recommending anything T2-T4. T0 (owned) and T1 (Anthropic-made) skip the check; still fill their Cost line.
+Verified 2026-12 (sources read 2026-12-09). Run this before recommending anything T2-T4. T0 (owned) and T1 (Anthropic-made) skip the check; still fill their Cost line. A directory connector offered as a Suggest* card gets the 4 questions from its search result, with no fetch.
 
 ## Contents
 
@@ -163,9 +163,9 @@ Plain words for claude.ai and mobile (tier codes are fine on Claude Code and the
 
 | Kind | Remove |
 |---|---|
-| claude.ai connector | https://claude.ai/customize/connectors/yours → disconnect it; or toggle it off per chat in **+ > Connectors** |
-| claude.ai skill | https://claude.ai/customize/skills/yours → turn off or delete |
-| claude.ai plugin | https://claude.ai/customize/plugins → remove |
+| claude.ai connector | https://claude.ai/plugins → disconnect it; or toggle it off per chat in **+ > Connectors** |
+| claude.ai skill | https://claude.ai/plugins → turn off or delete |
+| claude.ai plugin | https://claude.ai/plugins → remove |
 | Claude Code plugin | `claude plugin uninstall <plugin>@<marketplace>` (or `claude plugin disable <plugin>` to keep it) |
 | Claude Code marketplace | `claude plugin marketplace remove <name>` |
 | Claude Code MCP server | `claude mcp logout <name>` (clears stored OAuth credentials), then `claude mcp remove <name>` |

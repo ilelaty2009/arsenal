@@ -9,7 +9,7 @@ Load when writing a pick block, a setup plan, a scheduled task, an upgrade line 
 3. Hard gap: doable part, one question
 4. Explicit ask: pick block
 5. Setup task: pick, plan, test, one yes
-6. Recurring job: run once, one yes/no, final prompt
+6. Recurring job: run once, create or ask, final prompt
 7. Headless: developer note
 8. Times, formats and wording
 
@@ -22,25 +22,20 @@ Otherwise say nothing about tools.
 
 ## 2. Soft gap
 
-After the deliverable, 3 options, one line each, recommended first, with a card for the recommended one where it exists. A soft gap is something the owned tool can't do at all, not a nicer version of what it does. A scheduled or posted time states its time zone. Never pad: show fewer and say "only N passed the checks" if fewer qualify.
-> Options to schedule it:
-> 1. **Buffer** (Recommended; in Anthropic's connector directory, made by Buffer): schedules Tuesday 6 pm in your Buffer channel's time zone. [card]
-> 2. **TikTok's own scheduler** (native to TikTok, free): set the time yourself when uploading.
-> 3. **Reminder** (owned): I set a Tuesday 5:50 pm reminder and you post it by hand.
+After the deliverable, at most one line and one step, with the card where one exists. A soft gap is something the owned tool can't do at all, not a nicer version of what it does. A scheduled or posted time states its time zone.
+> Optional: **Buffer** (in Anthropic's connector directory, made by Buffer) could schedule this for Tuesday 6 pm in your Buffer channel's time zone. [card]
 
 ## 3. Hard gap
 
-Do every part that doesn't need the missing tool, then the 3 options (recommended first; a fallback can be one of them) and one question. Add "Not checked:" when something the user will rely on wasn't verified.
+Do every part that doesn't need the missing tool, then one question with the tool and a fallback. Add "Not checked:" when something the user will rely on wasn't verified. If another skill or the user sets a closing format, it goes there, not in a second block (same for pick blocks).
 > *(the doable part)*
-> 1. **<Name>** (Recommended; in Anthropic's connector directory, made by <vendor>): <what it adds>. [card]
-> 2. **<Alternative>**: <what it adds, trade-off>.
-> 3. **<Fallback>**: <what you'd do without new tools>.
+> **<Name>** (in Anthropic's connector directory, made by <vendor>) would let me <what it adds>. [card]
 > Not checked: <what you didn't verify>.
-> Which one should I use? The rest of the work is already done.
+> Connect it, or <fallback> and I'll finish now?
 
 ## 4. Explicit ask: pick block
 
-3 blocks, best first, the first marked Recommended (fewer only if fewer pass the checks, and say so):
+At most 3 blocks, best first:
 ```
 1. <Name> — <skill / plugin / connector / MCP server / native>
    Made by: <who> · Can access: <scopes> · Runs: <where>
@@ -66,20 +61,23 @@ Plan:
 
 ## 6. Recurring job
 
-1. Run it once now, read-only, so the user sees the output.
-2. One yes/no that shows a specific time with its time zone (turn "every evening" into "every day at 8:10 pm your time" and say so) and the standalone prompt each run will use. Spell out filters ("school emails" = which senders or labels).
-3. Fill unknown values from today's run (the senders that showed up). If one is still unknown, fold it into the same question ("Which address do your teachers write from?"). Never store a prompt with a placeholder.
+1. List the user's scheduled tasks if a tool exists, then run the job once now, read-only, so the user sees the output. If a task already covers it, propose changing or resuming that one and stop here.
+2. Write the standalone prompt each run will use. Spell out filters ("school emails" = which senders or labels). Turn "every evening" into a specific time with its time zone.
+3. Fill unknown values from today's run (the senders that showed up). Never store a prompt with a placeholder.
 4. Label values you know only from general knowledge (a service's sender address): "(from general knowledge, not checked)".
-5. After the user answers, show the final prompt (or the exact substitution) before creating the task.
+5. Create or ask, by `SKILL.md` §6.
 
+**The user directly asked you to set it up and said how often** (the run changes nothing): create it, then report.
 > Today's version: *(the output)*
-> Want a scheduled task **every Monday at 6:40 am** (your time zone)? Each run starts fresh, so it would use:
+> Scheduled for **every Monday at 6:40 am** (your time zone). Each run starts fresh and uses:
 > > <standalone prompt: what to search, which senders or labels, what to list, "Read only: do not send, label, archive or delete anything.">
-> Yes / change the time?
+> Tell me if you want another time or filter.
+
+**A wish, a question, your idea, a missing frequency or value, or a run that sends, posts, pays or changes something:** same block, but "Want a scheduled task…?" and one closing question that also covers the missing value ("Which address do your teachers write from?"). After the yes, create it and show the final prompt.
 
 ## 7. Headless
 
-The deliverable, never a closing question. Training-data facts are labeled "as of <date>, not verified live". End with at most 3 lines:
+Also covers an unattended scheduled run in the app. The deliverable, never a closing question or card. Training-data facts are labeled "as of <date>, not verified live". On the API or SDK, end with at most 3 lines:
 > **Note for the developer:** add `web_search` for live pricing; add `{"type": "anthropic", "skill_id": "xlsx"}` to `container.skills`.
 
 ## 8. Times, formats and wording
